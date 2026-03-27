@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Gradient Generator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+            /* Default background */
+            background: linear-gradient(to right, #00d2ff, #3a7bd5);
+            transition: 0.3s;
+        }
+
+        .container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            width: 450px;
+            text-align: center;
+        }
+
+        h2 { margin: 0 0 20px; color: #333; }
+
+        .colors {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 25px;
+        }
+
+        input[type="color"] {
+            -webkit-appearance: none;
+            border: none;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            cursor: pointer;
+            outline: none;
+            overflow: hidden;
+            border: 3px solid #eee;
+        }
+        
+        input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+        input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        select, input[type="range"] {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-family: inherit;
+        }
+        
+        .code-box {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            word-wrap: break-word;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        button:hover { background: #2980b9; }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Gradient Generator</h2>
+        
+        <div class="colors">
+            <input type="color" id="color1" value="#00d2ff">
+            <input type="color" id="color2" value="#3a7bd5">
+        </div>
+
+        <div class="controls">
+            <div>
+                <label>Direction: </label>
+                <select id="direction">
+                    <option value="to right">Right ➔</option>
+                    <option value="to left">Left 🡠</option>
+                    <option value="to bottom">Bottom 🡣</option>
+                    <option value="to top">Top 🡡</option>
+                    <option value="to bottom right">Bottom Right ⬊</option>
+                </select>
+            </div>
+            
+            <button id="randomBtn" style="width:auto; padding: 10px 15px; margin: 0;">Random</button>
+        </div>
+
+        <div class="code-box" id="cssCode">background: linear-gradient(to right, #00d2ff, #3a7bd5);</div>
+        
+        <button id="copyBtn">Copy CSS Code</button>
+    </div>
+
+    <script>
+        const color1 = document.getElementById('color1');
+        const color2 = document.getElementById('color2');
+        const direction = document.getElementById('direction');
+        const cssCode = document.getElementById('cssCode');
+        const copyBtn = document.getElementById('copyBtn');
+        const randomBtn = document.getElementById('randomBtn');
+
+        function generateGradient() {
+            const gradient = `linear-gradient(${direction.value}, ${color1.value}, ${color2.value})`;
+            document.body.style.background = gradient;
+            cssCode.textContent = `background: ${gradient};`;
+        }
+
+        function randomColor() {
+            return '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+        }
+
+        color1.addEventListener('input', generateGradient);
+        color2.addEventListener('input', generateGradient);
+        direction.addEventListener('change', generateGradient);
+
+        randomBtn.addEventListener('click', () => {
+            color1.value = randomColor();
+            color2.value = randomColor();
+            generateGradient();
+        });
+
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(cssCode.textContent);
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyBtn.textContent = 'Copy CSS Code'; }, 1500);
+        });
+
+        // Init
+        generateGradient();
+    </script>
+</body>
+</html>
